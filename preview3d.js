@@ -92,3 +92,71 @@ if (fine && work && peek) {
     });
   }, 2500);
 }
+
+// Phones and tablets: no hover, so each closed project shows its 3D mark in the row instead of a photo.
+// One offscreen renderer draws every mark into its own small 2D canvas while the list is on screen.
+const touch = matchMedia("(hover: none), (pointer: coarse)").matches;
+if (touch && work) {
+  const rows = [...work.querySelectorAll(".row[data-model]")];
+  let gl = null;
+  try { gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); } catch (e) { gl = null; }
+  if (gl && rows.length) {
+    const PX = 2, CW = 72, CH = 60;
+    gl.setPixelRatio(PX);
+    gl.setSize(CW, CH, false);
+    gl.setClearColor(0x000000, 0);
+    gl.outputColorSpace = THREE.SRGBColorSpace;
+    gl.toneMapping = THREE.ACESFilmicToneMapping;
+    const scene = new THREE.Scene();
+    scene.environment = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d4cc, 0.6));
+    const key = new THREE.DirectionalLight(0xffffff, 1.5);
+    key.position.set(-2, 3, 4);
+    scene.add(key);
+    const camera = new THREE.PerspectiveCamera(30, CW / CH, 0.1, 50);
+    camera.position.set(0, 0, 3.4);
+    const holder = new THREE.Group();
+    scene.add(holder);
+    const loader = new GLTFLoader();
+
+    const items = rows.map((row, i) => {
+      const c = document.createElement("canvas");
+      c.className = "thumb3d";
+      c.width = CW * PX;
+      c.height = CH * PX;
+      c.setAttribute("aria-hidden", "true");
+      const summary = row.querySelector("summary");
+      summary.insertBefore(c, summary.querySelector(".plus"));
+      row.classList.add("has3d");
+      const it = { ctx: c.getContext("2d"), obj: null, phase: i * 1.3 };
+      const file = row.dataset.model;
+      loader.load(new URL("models/" + file, import.meta.url).href, (g) => {
+        const o = g.scene;
+        if (file !== "scala.glb") o.rotation.x = Math.PI / 2;
+        o.scale.setScalar(file === "scala.glb" ? 1.6 : 1.35);
+        it.obj = o;
+      });
+      return it;
+    });
+
+    let onScreen = false, running = false;
+    function tick(now) {
+      for (const it of items) {
+        if (!it.obj) continue;
+        holder.clear();
+        holder.add(it.obj);
+        holder.rotation.y = reduce ? 0 : Math.sin(now / 900 + it.phase) * 0.6;
+        gl.render(scene, camera);
+        it.ctx.clearRect(0, 0, CW * PX, CH * PX);
+        it.ctx.drawImage(gl.domElement, 0, 0);
+      }
+      if (onScreen && !document.hidden && !reduce) requestAnimationFrame(tick);
+      else running = false;
+    }
+    const go = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) go(); }).observe(work);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && onScreen) go(); });
+    // draw once more after the models arrive, for reduced motion
+    setTimeout(go, 1500);
+  }
+}

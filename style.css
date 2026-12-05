@@ -69,7 +69,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .row .t { font-size: clamp(36px, 5vw, 84px); line-height: .98; transition: transform .35s cubic-bezier(.2,.7,.2,1), color .2s; }
 .row .d, .row .y { font-size: 15px; transition: color .2s; }
 .row .y { white-space: nowrap; }
-.row .thumb { display: none; }
+.row .thumb, .row .thumb3d { display: none; }
 .row .plus { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--ink); transition: transform .3s, background-color .2s, border-color .2s; justify-self: end; }
 .row .plus::before, .row .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); }
 .row .plus::after { transform: translate(-50%, -50%) rotate(90deg); }
@@ -166,6 +166,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
   .row .d { grid-column: 1 / 2; grid-row: 2; font-size: 14px; color: var(--mute); }
   .row .y { display: none; }
   .row .thumb { display: block; grid-column: 2; grid-row: 1 / 3; width: 72px; height: 54px; object-fit: cover; }
+  .row.has3d .thumb { display: none; }
+  .row.has3d .thumb3d { display: block; grid-column: 2; grid-row: 1 / 3; width: 72px; height: 60px; }
   .row .plus { grid-column: 3; grid-row: 1 / 3; }
   .row .strip { grid-auto-columns: 82%; }
   .row .strip figure.lead { grid-column: span 1; }
@@ -180,5 +182,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 /* 404: the landing ring around the number, nothing below it */
 .lost .landing { height: 100svh; max-height: none; }
 .lost .name { font-size: clamp(120px, 30vw, 460px); line-height: .8; letter-spacing: -0.06em; }
+.has-3d .lost .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#lost-3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
 .lost .corner { margin: 0; }
 .lost .corner.tl:hover, .lost .corner.tl:focus-visible { color: var(--acc); }

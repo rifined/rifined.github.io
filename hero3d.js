@@ -111,12 +111,12 @@ if (gl && back && front) {
     // visible half-width at z=0 in world units
     const halfH = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
     const halfW = halfH * camera.aspect;
-    radiusX = portraitScreen() ? halfW * 0.8 : Math.min(halfW * 0.6, halfH * 1.55);
+    radiusX = portraitScreen() ? halfW * 0.88 : Math.min(halfW * 0.6, halfH * 1.55);
     // portrait screens: tip the ring up so it runs above and below the name
     const portrait = camera.aspect < 1;
-    // on a phone the ring is tipped up into a near circle around the name, not a tall oval
+    // on a phone the ring is tipped up into an oval a bit wider than it is tall
     tiltBase = portrait ? 1.0 : 0.42;
-    radiusZ = portrait ? radiusX / Math.sin(tiltBase) : radiusX * 0.6;
+    radiusZ = portrait ? (radiusX * 0.72) / Math.sin(tiltBase) : radiusX * 0.6;
     liftScale = portrait ? 0 : 1;
     unit = Math.max(0.46, Math.min(1.25, radiusX / 3.3));
   }

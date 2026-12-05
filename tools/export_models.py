@@ -7,6 +7,7 @@ from mathutils import Vector
 args = sys.argv[sys.argv.index("--") + 1:]
 kind, src, out = args[0], args[1], args[2]
 color = args[3] if len(args) > 3 else "cccccc"
+size_arg = int(args[4]) if len(args) > 4 else 640
 
 
 def clear():
@@ -219,7 +220,7 @@ elif kind == "svg":
     finish(extrude_curves(objs, depth=0.05 * md, bevel=0.008 * md))
 elif kind == "png":
     clear()
-    finish(extrude_curves(png_curves(src), depth=0.05, bevel=0.008))
+    finish(extrude_curves(png_curves(src, size_arg), depth=0.05, bevel=0.008))
 elif kind == "pngc":
     clear()
     finish(png_layers(src, color.split(",")))
