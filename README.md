@@ -1,36 +1,23 @@
-# A.Belousov Design — Portfolio
+# rifined.github.io
 
-<p align="center">
-  <img src="assets/img/AB_Logo_Black.png" alt="A.B.Design Logo" width="120">
-</p>
+Portfolio of Aleksandr Belousov, graphic designer in New York.
 
-Modern one-page portfolio with case study subpages for A.Belousov Design. The site mixes a 3D hero, kinetic project conveyor, and detailed project pages to keep visitors exploring.
+A static one-page site with no build step, served by GitHub Pages from `main`.
 
-## Highlights
-- Hero mosaic with interactive 3D `model-viewer` marks and portrait frames.
-- Infinite project conveyor, quick jumps to all cases, and a “Random” project trigger.
-- Featured banners and full project grid with hover glassmorphism accents.
-- Project pages with coverflow gallery, ABOUT/PERSONAS, styleguide, tools, and prev/next mini-previews.
-- Mono-style metrics board to surface shipped brands, years in design, merch units, and stream views.
-- Smooth parallax background and soft fade-in animations across sections.
+- `index.html`: the landing ring, selected work, archive, about and contact
+- `style.css`: all styles. The accent is orange `#FE480C` and the type is Instrument Sans (Google Fonts)
+- `hero3d.js`: the 3D objects orbiting the name (three.js 0.160.0 from jsDelivr, pinned through the import map)
+- `preview3d.js`: the 3D logo that follows the cursor over Selected work
+- `main.js`: the top bar state and the one-project-open rule
+- `models/`: GLB files made with `tools/export_models.py` (Blender batch export and logo tracing)
+- `img/`: case images. Keep each under about 350 KB
+- `files/`: the resume PDF. Copy the current one from `Job/` before each publish
+- `robots.txt`, `sitemap.xml`, `404.html`, `og.jpg`: indexing and link previews
 
-## Project Structure
-- `index.html` — landing page, hero + featured + all projects + metrics board.
-- `projects/` — individual case pages (Bonch Tigers, Stream Studio, Enhavor, etc.) sharing the same header/footer.
-- `assets/css/` — base, layout, components, home, and project styles.
-- `assets/js/script.js` — conveyor duplication, random project action, parallax background, coverflow logic, and prev/next project injection.
-- `assets/models/` — GLB files for the 3D studio mark.
-- `assets/img/` — logos, portraits, icons, and project thumbs/banners.
+The page sets a Content-Security-Policy in a meta tag. If you change the import map, update its sha256 hash in that policy, or the 3D scripts will be blocked.
 
-## Run Locally
-1) Clone the repo: `git clone https://github.com/rifined/rifined.github.io.git`
-2) Open `index.html` in your browser.  
-   (No build step needed; everything is plain HTML/CSS/JS. Model-viewer is pulled from CDN.)
+Preview locally:
 
-## Deploy
-The repo is set up for GitHub Pages. Push to `main` to publish at `https://rifined.github.io/`.
+    python3 -m http.server 8765
 
-## Credits
-Design & code: A.Belousov Design.  
-3D: studio mark GLB assets in `assets/models/`.  
-Typography: Truin + IBM Plex Mono.
+The previous site is kept under the git tag `old-site-2025`.

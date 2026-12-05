@@ -1,416 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A.B.Design</title>
-
-  <link rel="stylesheet" href="assets/css/base.css" />
-  <link rel="stylesheet" href="assets/css/layout.css" />
-  <link rel="stylesheet" href="assets/css/components.css" />
-  <link rel="stylesheet" href="assets/css/home.css" />
-
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=1" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png?v=1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=1" />
-  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-3qPOd8osY8FUpkcYYGKrbrYJPo0fIrYJnmI1f60FVxg='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f2f1ee">
+<link rel="canonical" href="https://rifined.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rifined.github.io/">
+<meta property="og:site_name" content="Aleksandr Belousov">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Aleksandr Belousov", "jobTitle": "Graphic Designer", "url": "https://rifined.github.io/", "address": {"@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US"}, "sameAs": ["https://www.linkedin.com/in/aleksandr-belousov-b47211299/"], "knowsAbout": ["Brand identity", "Experiential design", "Print production", "3D"]}</script>
+<title>Aleksandr Belousov</title>
+<meta name="description" content="Graphic designer in New York. Brand identity, print, and graphics for retail spaces and events. Open to full-time roles in New York or remote.">
+<meta property="og:title" content="Aleksandr Belousov, Graphic Designer">
+<meta property="og:description" content="Brand identity, print, and graphics for retail spaces and events. New York.">
+<meta property="og:image" content="https://rifined.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aleksandr Belousov, graphic designer in New York">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
 
-  <!-- TOP NAV BAR -->
-<header class="top-nav">
-  <div class="top-nav-inner">
-
-    <!-- 1. Кружок-логотип студии -->
-    <a href="index.html" class="nav-circle nav-logo">
-      <img src="assets/img/AB_Logo_Black.png" alt="A.B. Logo">
-    </a>
-
-    <!-- 2. Кнопка Projects (скроллит к списку) -->
-    <a href="#projects" class="nav-pill nav-pill-primary">
-      Projects
-    </a>
-
-    <!-- 3. Кнопка Resume -->
-    <a href="pages/resume.html" class="nav-pill">
-      Resume
-    </a>
-
-    <!-- 4. КОНВЕЙЕР ПРОЕКТОВ -->
-    <div class="nav-conveyor">
-      <div class="nav-conveyor-track" id="projectConveyor">
-        <!-- один элемент = одна капсула проекта -->
-        <a href="projects/bonch_tigers.html" class="nav-project-chip">
-          <img src="assets/img/projects/bonch-tigers/Bonch_Tigers_Icon.png" alt="Bonch Tigers">
-          <span>Bonch Tigers — 2024</span>
-        </a>
-
-        <a href="projects/stream_studio.html" class="nav-project-chip">
-          <img src="assets/img/projects/stream-studio/Stream_Studio_Icon.png" alt="Stream Studio">
-          <span>Stream Studio — 2024</span>
-        </a>
-
-        <a href="projects/enhavor.html" class="nav-project-chip">
-          <img src="assets/img/projects/enhavor/Enhavor_Icon.png" alt="Enhavor">
-          <span>Enhavor — 2023</span>
-        </a>
-
-        <a href="projects/se_league.html" class="nav-project-chip">
-          <img src="assets/img/projects/se-league/SEL_Icon.png" alt="Student e-sport league">
-          <span>Student e-sport league — 2022</span>
-        </a>
-
-        <a href="projects/vist_plus.html" class="nav-project-chip">
-          <img src="assets/img/projects/vist-plus/Vist_Icon.png" alt="Vist+">
-          <span>Vist+ — 2021</span>
-        </a>
-
-        <a href="projects/trainx.html" class="nav-project-chip">
-          <img src="assets/img/projects/trainx/TrainX_Icon.png" alt="TrainX">
-          <span>TrainX — 2021</span>
-        </a>
-
-        <a href="projects/oceanic_zen_zone.html" class="nav-project-chip">
-          <img src="assets/img/projects/oceanzone/OceanZone_Icon.png" alt="Oceanic Zen Zone">
-          <span>Oceanic Zen Zone — 2020</span>
-        </a>
-
-        <a href="projects/fortuna.html" class="nav-project-chip">
-          <img src="assets/img/projects/fortuna/Fortuna_Icon.png" alt="Fortuna">
-          <span>Fortuna — 2020</span>
-        </a>
-
-        <a href="projects/dushechkina.html" class="nav-project-chip">
-          <img src="assets/img/projects/dushechkina/Dushechkina_Icon.png" alt="Elena Dushechkina">
-          <span>Elena Dushechkina — 2020</span>
-        </a>
-
-        <a href="projects/tdk_electric.html" class="nav-project-chip">
-          <img src="assets/img/projects/tdk-electric/TDK_Icon.png" alt="TDK Electric">
-          <span>TDK Electric — 2019</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- 5. Кнопка Random / ↺ -->
-    <button type="button" class="nav-pill nav-pill-random" id="randomProjectBtn">
-      Random<span class="nav-pill-rnd-tag">↺</span>
-    </button>
-
-    <!-- 6. Кружок с телефоном -> Contact -->
-    <a href="pages/contact.html" class="nav-circle nav-phone">
-      <span class="nav-phone-glyph">🔗</span>
-      <!-- Можно заменить на <img src="assets/img/chat.png"> -->
-    </a>
-
+<header class="bar" id="bar">
+  <div class="grid">
+    <a class="me" href="#top">Aleksandr Belousov</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="files/Aleksandr_Belousov_Resume.pdf">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
-  <!-- HERO: центрированный A.BELOUSOV DESIGN с линиями -->
-  <section class="hero">
-    <div class="hero-heading">
-      <span class="hero-line"></span>
-      <h1 class="hero-title">A.BELOUSOV DESIGN</h1>
-      <span class="hero-line"></span>
-    </div>
+<main id="top">
 
-    <div class="hero-models">
-      <div class="hero-models-grid">
-        <div class="hero-window hero-window--primary">
-          <div class="hero-model-header">
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-title">Studio mark — 3D</span>
-            <span class="hero-model-hint">drag to orbit</span>
-          </div>
-          <model-viewer
-            src="assets/models/ABnew.glb"
-            alt="A.Belousov Design 3D mark"
-            camera-controls
-            auto-rotate
-            autoplay
-            disable-zoom
-            shadow-intensity="0.8"
-            exposure="1.05"
-            interaction-prompt="none"
-          ></model-viewer>
-        </div>
+  <section class="landing" aria-label="Aleksandr Belousov">
+    <canvas id="ring-back" aria-hidden="true"></canvas>
+    <h1 class="name">Aleksandr<br>Belousov</h1>
+    <canvas id="ring-front" aria-hidden="true"></canvas>
+    <div class="corner tl">Graphic designer<br>New York</div>
+    <div class="corner bl">Open to full-time roles<br>in New York or remote</div>
+    <a class="corner br" href="#work">Selected work <span aria-hidden="true">↓</span></a>
+  </section>
 
-        <div class="hero-window hero-window--photo">
-          <div class="hero-model-header">
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-title">01</span>
-            <span class="hero-model-hint">portrait</span>
-          </div>
-          <div class="hero-window-photo">
-            <img src="assets/img/portrait_2.png" alt="Portrait 01">
-          </div>
-        </div>
+  <section class="intro grid" aria-label="Introduction">
+    <p class="statement">I design brand identities and print, and lately graphics for retail spaces and events. I use 3D to check how a design will look on site.</p>
+    <ul class="focus">
+      <li>Brand identity</li>
+      <li>Experiential and retail</li>
+      <li>Print production</li>
+      <li>3D and motion</li>
+    </ul>
+  </section>
 
-        <div class="hero-window hero-window--alt-model">
-          <div class="hero-model-header">
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-title">Studio mark — v2</span>
-            <span class="hero-model-hint">spin</span>
-          </div>
-          <model-viewer
-            src="assets/models/AB3d_b.glb"
-            alt="A.Belousov Design 3D mark v2"
-            camera-controls
-            auto-rotate
-            autoplay
-            disable-zoom
-            shadow-intensity="0.75"
-            exposure="1.05"
-            interaction-prompt="none"
-          ></model-viewer>
-        </div>
+  <section class="work" id="work" aria-labelledby="wk">
+    <div class="work-head"><h2 id="wk">Selected work</h2><span>Discipline</span><span>Year</span></div>
 
-        <div class="hero-window hero-window--photo hero-window--photo-bottom">
-          <div class="hero-model-header">
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-dot"></span>
-            <span class="hero-model-title">02</span>
-            <span class="hero-model-hint">portrait</span>
+    <details class="row" data-nda>
+      <summary><span class="t">Ici C’est Paris</span><span class="d">Pop-up facade</span><span class="y">2026</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="open psg">
+          <div class="text">
+            <p class="line">I designed the facade for the club’s pop-up on Union Square. I measured the building on site and checked the facade and logos in 3D before preparing the print files. Later I adapted the files for the Los Angeles pop-up.</p>
+            <dl class="meta"><dt>Client</dt><dd>Paris Saint-Germain</dd><dt>With</dt><dd>Reflex Group</dd><dt>Where</dt><dd>The White Box, Union Square</dd><dt>When</dt><dd>Summer 2026</dd></dl>
           </div>
-          <div class="hero-window-photo hero-window-photo--alt">
-            <img src="assets/img/portrait_1.png" alt="Portrait 02">
-          </div>
+          <div class="nums"><div><b>2</b><span>floors of facade</span></div><div><b>1</b><span>week open to visitors</span></div></div>
+          <p class="nda">The images belong to the client and are under NDA. I can walk you through the project in an interview.</p>
         </div>
+    </details>
+    <details class="row" data-model="bonch.glb" data-img="img/bonch-sign.jpg">
+      <summary><span class="t">Bonch Tigers</span><span class="d">Esports identity</span><span class="y">2020–22</span><img class="thumb" src="img/bonch-sign.jpg" alt="" aria-hidden="true"><span class="plus" aria-hidden="true"></span></summary>
+      <div class="open">
+        <div class="text"><p class="line">Identity for a university esports team: a tiger mark and a blocky wordmark. It had to work on jerseys and on stream.</p><p>For two years I ran design for the club. I made the identity and brand book, the stream studio graphics and the social media, and edited video. Bonch Tigers is the team’s own identity inside it.</p><dl class="meta"><dt>Client</dt><dd>CyberBonch, SPbSUT esports club</dd><dt>Role</dt><dd>Head of Design</dd><dt>Years</dt><dd>2020–2022</dd></dl></div>
+        <div class="strip"><figure class="lead"><img loading="lazy" src="img/bonch-sign.jpg" width="2000" height="1125" alt="Bonch Tigers sign with the tiger head and wordmark on a dark brick wall"></figure><figure><img loading="lazy" src="img/bonch-jersey.jpg" alt="Bonch Tigers jersey with a marbled orange and black pattern"><figcaption>Jersey</figcaption></figure><figure><img loading="lazy" src="img/bonch-box.jpg" alt="Jersey in a branded box"><figcaption>Jersey packaging</figcaption></figure><figure><img loading="lazy" src="img/cyberbonch.jpg" alt="CyberBonch stream studio logo, yellow on black"><figcaption>CyberBonch stream studio</figcaption></figure><figure><img loading="lazy" src="img/cyberbonch-live.jpg" alt="Stream Now screen with holographic texture and yellow type"><figcaption>On-air screen</figcaption></figure></div>
       </div>
-    </div>
-
-  </section>
-
-  <!-- BIO -->
-  <section class="bio-section">
-    <div class="bio-inner">
-      <span class="bio-label">(BIO)</span>
-      <p class="bio-text">
-        that's me, I am a graphic designer with experience in corporate identity,
-        logo design and online communications management for companies across a
-        variety of industries.
-      </p>
-    </div>
-    <div class="bio-line"></div>
-
-    <div class="bio-cta">
-      <a href="#projects" class="btn-primary">View projects</a>
-      <a href="pages/contact.html" class="btn-secondary">Contact</a>
-    </div>
-  </section>
-
-  <!-- FEATURED PROJECTS -->
-  <section class="featured-projects">
-    <div class="featured-list">
-
-      <a class="featured-item" href="projects/bonch_tigers.html">
-        <img src="assets/img/projects/bonch-tigers/Bonch_Tigers_Banner.png" alt="Bonch Tigers">
-      </a>
-
-      <a class="featured-item" href="projects/tdk_electric.html">
-        <img src="assets/img/projects/tdk-electric/TDK_Banner.png" alt="TDK Electric">
-      </a>
-
-      <a class="featured-item" href="projects/stream_studio.html">
-        <img src="assets/img/projects/stream-studio/Cyber_Bonch_Banner.png" alt="Stream Studio">
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ALL PROJECTS -->
-  <section id="projects" class="all-projects">
-    <h3 class="section-title">All Projects</h3>
-
-    <div class="project-grid">
-
-      <a class="project-card" href="projects/enhavor.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/enhavor/Enhavor_Icon.png" alt="Enhavor">
-        </div>
-        <h4>enhavor</h4>
-        <p>2023 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/trainx.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/trainx/TrainX_Icon.png" alt="TrainX">
-        </div>
-        <h4>trainX</h4>
-        <p>2021 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/dushechkina.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/dushechkina/Dushechkina_Icon.png" alt="Dushechkina">
-        </div>
-        <h4>elena<br>dushechkina</h4>
-        <p>2020 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/fortuna.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/fortuna/Fortuna_Icon.png" alt="Fortuna">
-        </div>
-        <h4>fortuna</h4>
-        <p>2020 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/se_league.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/se-league/SEL_Icon.png" alt="Student E-sport League">
-        </div>
-        <h4>student<br>e-sport<br>league</h4>
-        <p>2022 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/tdk_electric.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/tdk-electric/TDK_Icon.png" alt="TDK Electric">
-        </div>
-        <h4>tdk<br>electric</h4>
-        <p>2019 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/oceanic_zen_zone.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/oceanzone/OceanZone_Icon.png" alt="Ocean Zone">
-        </div>
-        <h4>oceanic<br>zen zone</h4>
-        <p>2020 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/vist_plus.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/vist-plus/Vist_Icon.png" alt="Vist+">
-        </div>
-        <h4>vist+</h4>
-        <p>2021 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/bonch_tigers.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/bonch-tigers/Bonch_Tigers_Icon.png" alt="Bonch Tigers">
-        </div>
-        <h4>bonch<br>tigers</h4>
-        <p>2022 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/stream_studio.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/stream-studio/Stream_Studio_Icon.png" alt="Stream Studio">
-        </div>
-        <h4>stream<br>studio</h4>
-        <p>2022 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/ist-122.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/ist-122/ist122_Icon.png" alt="ist-122">
-        </div>
-        <h4>ist-122</h4>
-        <p>2020 by abd®</p>
-      </a>
-
-      <a class="project-card" href="projects/dds4.html">
-        <div class="project-thumb">
-          <div class="thumb-bg"></div>
-          <img src="assets/img/projects/dds4/dds4_Icon.png" alt="dds4">
-        </div>
-        <h4>dds4</h4>
-        <p>2023 by abd®</p>
-      </a>
-
-    </div>
-
-  </section>
-
-  <!-- METRICS BOARD -->
-  <section class="stats-board">
-    <div class="stats-board-inner">
-      <div class="stats-title-row">
-        <span class="stats-label">(METRICS)</span>
-        <span class="stats-line"></span>
-        <span class="stats-note">mono snapshot</span>
+    </details>
+    <details class="row" data-model="vist.glb" data-img="img/vist-wall.jpg">
+      <summary><span class="t">vist+</span><span class="d">Identity, website</span><span class="y">2023–24</span><img class="thumb" src="img/vist-wall.jpg" alt="" aria-hidden="true"><span class="plus" aria-hidden="true"></span></summary>
+      <div class="open">
+        <div class="text"><p class="line">Identity and website for an engineering and heavy-equipment company. The logo is drawn on a square grid, and the same module repeats into a pattern.</p><p>The pattern runs on signage and print. On the website it frames the sections about services and equipment.</p><dl class="meta"><dt>Client</dt><dd>vist+</dd><dt>Years</dt><dd>2023–2024</dd><dt>Work</dt><dd>Logo, pattern, website</dd></dl></div>
+        <div class="strip"><figure class="lead"><img loading="lazy" src="img/vist-wall.jpg" width="2000" height="1333" alt="vist+ logo and pattern on a concrete wall"></figure><figure><img loading="lazy" src="img/vist-banner.jpg" alt="Hanging banner with the vist+ pattern"><figcaption>Banner</figcaption></figure><figure><img loading="lazy" src="img/vist-site.jpg" alt="vist+ website home page"><figcaption>Website</figcaption></figure><figure><img loading="lazy" src="img/vist-pattern.jpg" alt="Black and white vist+ pattern"><figcaption>Pattern</figcaption></figure></div>
       </div>
-      <div class="stats-grid">
-        <article class="stat-card">
-          <div class="stat-value">21</div>
-          <div class="stat-name">brands shipped</div>
-          <p class="stat-desc">Identities launched for teams, startups and studios.</p>
-        </article>
-        <article class="stat-card">
-          <div class="stat-value">6</div>
-          <div class="stat-name">years in design</div>
-          <p class="stat-desc">Building systems across logo, motion, merch and digital.</p>
-        </article>
-        <article class="stat-card">
-          <div class="stat-value">12K</div>
-          <div class="stat-name">merch units</div>
-          <p class="stat-desc">Jerseys, merch and kits produced.</p>
-        </article>
-        <article class="stat-card">
-          <div class="stat-value">30K</div>
-          <div class="stat-name">stream views</div>
-          <p class="stat-desc">Broadcast overlays and assets seen across events.</p>
-        </article>
+    </details>
+    <details class="row" data-model="enhavor.glb" data-img="img/enhavor-pack.jpg">
+      <summary><span class="t">Enhavor</span><span class="d">Identity, print</span><span class="y">2023</span><img class="thumb" src="img/enhavor-pack.jpg" alt="" aria-hidden="true"><span class="plus" aria-hidden="true"></span></summary>
+      <div class="open">
+        <div class="text"><p class="line">A burst-shaped mark in one orange on charcoal. I carried it onto business cards, sales-kit packaging and phone screens.</p><p>The palette is one orange and two near-blacks. The back of the business cards carries an orange gradient.</p><dl class="meta"><dt>Client</dt><dd>Enhavor</dd><dt>Year</dt><dd>2023</dd><dt>Work</dt><dd>Logo, identity, print, packaging</dd></dl></div>
+        <div class="strip"><figure class="lead"><img loading="lazy" src="img/enhavor-pack.jpg" width="2000" height="1500" alt="Enhavor sales kit folder in orange with the burst mark"></figure><figure><img loading="lazy" src="img/enhavor-card.jpg" alt="Orange business card with the burst mark"><figcaption>Business card</figcaption></figure><figure><img loading="lazy" src="img/enhavor-cards.jpg" alt="Business card with an orange gradient"><figcaption>Card back</figcaption></figure><figure><img loading="lazy" src="img/enhavor-phone.jpg" alt="Phone showing the Enhavor mark"><figcaption>Phone screen</figcaption></figure><figure><img loading="lazy" src="img/enhavor-grid.jpg" alt="Cards on a metal grid"><figcaption>Cards on a grid</figcaption></figure></div>
+      </div>
+    </details>
+    <details class="row" data-model="scala.glb" data-img="img/scala-render.jpg">
+      <summary><span class="t">scala v.01</span><span class="d">Industrial design</span><span class="y">2025–26</span><img class="thumb" src="img/scala-render.jpg" alt="" aria-hidden="true"><span class="plus" aria-hidden="true"></span></summary>
+      <div class="open">
+        <div class="text"><p class="line">A concept for a portable gaming device. I modeled the body and controls in Fusion and rendered it in Blender.</p><p>I tested the proportions in renders and printed early versions of the body on a 3D printer.</p><dl class="meta"><dt>Project</dt><dd>Personal</dd><dt>Years</dt><dd>2025–2026</dd></dl></div>
+        <div class="strip"><figure class="lead"><img loading="lazy" src="img/scala-render.jpg" width="1356" height="556" alt="Render of the scala v.01 gaming device in grey metal"></figure><figure><img loading="lazy" src="img/scala-blueprint.jpg" alt="CAD view of the device and its parts"><figcaption>Parts in CAD</figcaption></figure></div>
+      </div>
+    </details>
+    <details class="row" data-model="tdk.glb" data-img="img/tdk-billboard.jpg">
+      <summary><span class="t">TDK Electric</span><span class="d">Identity, outdoor</span><span class="y">2020</span><img class="thumb" src="img/tdk-billboard.jpg" alt="" aria-hidden="true"><span class="plus" aria-hidden="true"></span></summary>
+      <div class="open">
+        <div class="text"><p class="line">Identity for an electrical services company. The mark is a stingray shape built around a plug, in violet and lilac.</p><p>The palette is deep violet, lilac and a pale lilac. I applied it to a billboard, a tote bag and an ad layout.</p><dl class="meta"><dt>Client</dt><dd>TDK Electric</dd><dt>Year</dt><dd>2020</dd><dt>Work</dt><dd>Logo, outdoor, merchandise</dd></dl></div>
+        <div class="strip"><figure class="lead"><img loading="lazy" src="img/tdk-billboard.jpg" width="2000" height="1500" alt="TDK Electric billboard in violet"></figure><figure><img loading="lazy" src="img/tdk-tote.jpg" alt="White tote bag with the TDK Electric logo"><figcaption>Tote bag</figcaption></figure><figure><img loading="lazy" src="img/tdk-ad.jpg" alt="Violet ad layout with a phone"><figcaption>Ad</figcaption></figure></div>
+      </div>
+    </details>
+    <details class="row" data-model="fortuna.glb" data-img="img/fortuna-screen.jpg">
+      <summary><span class="t">Fortuna</span><span class="d">Identity, merch</span><span class="y">2020</span><img class="thumb" src="img/fortuna-screen.jpg" alt="" aria-hidden="true"><span class="plus" aria-hidden="true"></span></summary>
+      <div class="open">
+        <div class="text"><p class="line">Identity for a gaming cafe: an angular F and a blackletter wordmark, used on merch and the booking screens.</p><p>Visitors book a PC from the phone screen. The screens and the sweatshirt share the same violet pattern.</p><dl class="meta"><dt>Client</dt><dd>Fortuna</dd><dt>Year</dt><dd>2020</dd><dt>Work</dt><dd>Logo, merchandise, app screens</dd></dl></div>
+        <div class="strip"><figure class="lead"><img loading="lazy" src="img/fortuna-screen.jpg" width="2000" height="1375" alt="Fortuna logo on a retro computer screen"></figure><figure><img loading="lazy" src="img/fortuna-sweat.jpg" alt="Violet and white Fortuna sweatshirt"><figcaption>Sweatshirt</figcaption></figure><figure><img loading="lazy" src="img/fortuna-phone.jpg" alt="Phone with the Fortuna booking screen"><figcaption>Booking screen</figcaption></figure></div>
+      </div>
+    </details>
+  </section>
+
+  <div class="peek" aria-hidden="true"><canvas class="peek-3d"></canvas></div>
+
+  <section class="archive" aria-labelledby="arch">
+    <div class="grid">
+      <h2 id="arch">Archive</h2>
+      <table>
+        <thead><tr><th>Project</th><th>Work</th><th>Year</th></tr></thead>
+        <tbody>
+          <tr><td>Phoenix Theatre Ensemble</td><td>Website, posters, festival flyers</td><td>2024–25</td></tr>
+          <tr><td>Tamizdat Project, Hunter College</td><td>Logo, identity, merchandise</td><td>2023</td></tr>
+          <tr><td>Student E-sport League</td><td>Logo and identity</td><td>2022</td></tr>
+          <tr><td>TrainX</td><td>Esports identity, jersey</td><td>2021</td></tr>
+          <tr><td>DK Kirova</td><td>Business cards</td><td>2021</td></tr>
+          <tr><td>Oceanic Zen Zone</td><td>Logo and identity</td><td>2020</td></tr>
+          <tr><td>Elena Dushechkina</td><td>Personal identity</td><td>2020</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="ab">
+    <div class="grid">
+      <h2 id="ab">About</h2>
+      <p class="bio">I studied computer science in St. Petersburg, then moved to New York in 2022 and finished a B.A. in Media Studies at Hunter College.</p>
+
+      <div class="lab">Experience</div>
+      <div class="val">
+        <ul class="jobs">
+          <li><span>Independent projects</span><span class="r">Designer</span><span class="y">2026</span></li>
+          <li><span>Reflex Group</span><span class="r">Graphic Designer</span><span class="y">2025–26</span></li>
+          <li><span>Lightning Bounties</span><span class="r">Graphic Designer</span><span class="y">2024–25</span></li>
+          <li><span>Phoenix Theatre Ensemble</span><span class="r">Graphic Designer</span><span class="y">2024–25</span></li>
+          <li><span>Tamizdat Project, Hunter College</span><span class="r">Graphic Designer</span><span class="y">2023</span></li>
+          <li><span>CyberBonch, SPbSUT esports club</span><span class="r">Head of Design</span><span class="y">2020–22</span></li>
+        </ul>
+      </div>
+
+      <div class="lab">Education</div>
+      <div class="val">
+        <p><b>Hunter College, City University of New York</b>, 2025<br>B.A. in Media Studies (Emerging Media), minor in Computer Science. Cum laude, Dean’s List, Zimin Foundation merit scholarship.</p>
+        <p><b>Saint Petersburg State University of Telecommunications</b>, 2020–2022<br>Computer Science</p>
+      </div>
+
+      <div class="lab">Skills</div>
+      <div class="val">
+        <div class="skills">
+          <div><h3>Design</h3>Brand identity<br>Logos<br>Typography<br>Print and large format<br>Packaging<br>Social, web and UI</div>
+          <div><h3>3D and motion</h3>Blender<br>Autodesk Fusion<br>SketchUp<br>Adobe Substance<br>After Effects</div>
+          <div><h3>Software</h3>Illustrator<br>Photoshop<br>Premiere Pro<br>Figma<br>DaVinci Resolve<br>HTML and CSS</div>
+          <div><h3>Languages</h3>English, fluent<br>Russian, native</div>
+        </div>
+        <a class="btn" href="files/Aleksandr_Belousov_Resume.pdf">Download resume (PDF)</a>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-left">
-        <p class="footer-tagline">
-          Turning concepts into visuals,<br>
-          since 2019.
-        </p>
-      </div>
+</main>
 
-      <div class="footer-right">
-        <div class="footer-links">
-          <a href="pages/resume.html">Resume</a>
-          <a href="pages/contact.html">Contact Me</a>
-        </div>
-
-        <div class="footer-divider"></div>
-
-        <div class="footer-socials">
-          <a href="https://instagram.com" target="_blank" rel="noreferrer">
-            <img src="assets/img/instagram_bw.png" alt="Instagram" />
-          </a>
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer">
-            <img src="assets/img/linkedin_bw.png" alt="LinkedIn" />
-          </a>
-        </div>
-      </div>
+<section class="contact" id="contact" aria-labelledby="ct">
+  <div class="grid">
+    <h2 class="lab" id="ct">Contact</h2>
+    <a class="mail" href="mailto:alex.belousov.design@gmail.com">alex.belousov.design<wbr>@gmail.com</a>
+    <div class="row">
+      <a href="tel:+13477393017">(347) 739-3017</a>
+      <a href="https://www.linkedin.com/in/aleksandr-belousov-b47211299/">LinkedIn</a>
+      <span>New York, NY</span>
     </div>
+    <p class="copy">© 2026 Aleksandr Belousov</p>
+  </div>
+</section>
 
-    <div class="footer-logo-row">
-      <div class="footer-logo">A.B.DESIGN</div>
-    </div>
-  </footer>
-
-   <script src="assets/js/script.js"></script>
-   
+<script src="main.js" defer></script>
+<script type="module" src="hero3d.js"></script>
+<script type="module" src="preview3d.js"></script>
 </body>
 </html>
