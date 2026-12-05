@@ -75,6 +75,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .row[data-model="vist.glb"] .cover img { object-position: 50% 62%; }
 .row[data-model="enhavor.glb"] .cover img { object-position: 50% 42%; }
 .row[data-model="scala.glb"] .cover img { object-position: 50% 55%; }
+.row[data-cover="psg"] .cover img { object-position: 50% 40%; }
 .row .mark3d { position: absolute; left: -64px; bottom: -34px; width: 160px; height: 130px; pointer-events: none; }
 .row .cover.nda { display: grid; align-content: space-between; padding: 14px 16px; background: var(--acc); color: var(--on-acc); }
 .row .cover.nda b { font-weight: 500; font-size: clamp(20px, 2vw, 30px); letter-spacing: -0.03em; line-height: 1.05; }
@@ -108,6 +109,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .nums b { display: block; font-size: clamp(56px, 6.4vw, 108px); line-height: .9; color: var(--acc); }
 .nums span { font-size: 14px; }
 .nda-note { font-size: 14px; border-top: 1px solid var(--ink); padding-top: 8px; margin: 0; }
+.row .open.psg .wide { grid-column: 1 / -1; margin: 8px 0 0; }
+.row .open.psg .wide img { width: 100%; height: auto; }
 
 /* Archive */
 .archive, .about { padding-block: clamp(40px, 6vw, 88px); border-top: 1px solid var(--ink); }
