@@ -3,18 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-3qPOd8osY8FUpkcYYGKrbrYJPo0fIrYJnmI1f60FVxg='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="robots" content="noindex">
-<title>Page not found</title>
+<meta name="theme-color" content="#f2f1ee">
+<title>Page not found, Aleksandr Belousov</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
 </head>
-<body>
-<main class="notfound grid">
-  <h1>This page moved</h1>
-  <p>The portfolio is now one page.</p>
-  <a class="btn" href="/">Go to rifined.github.io</a>
+<body class="lost">
+
+<header class="bar" id="bar">
+  <div class="grid">
+    <a class="me" href="/">Aleksandr Belousov</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#about">About</a>
+      <a href="/files/Aleksandr_Belousov_Resume.pdf">Resume</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="landing" aria-label="Page not found">
+    <canvas id="ring-back" aria-hidden="true"></canvas>
+    <h1 class="name">404</h1>
+    <canvas id="ring-front" aria-hidden="true"></canvas>
+    <a class="corner tl" href="/">Aleksandr Belousov<br>Graphic designer</a>
+    <p class="corner bl">This page is gone.<br>The portfolio is one page now.</p>
+    <a class="corner br" href="/">Back to the site <span aria-hidden="true">→</span></a>
+  </section>
 </main>
+
+<script src="/main.js" defer></script>
+<script type="module" src="/hero3d.js"></script>
 </body>
 </html>

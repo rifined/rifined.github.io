@@ -50,7 +50,7 @@ if (fine && work && peek) {
       holder.add(obj);
     };
     if (cache.has(file)) put(cache.get(file));
-    else loader.load("models/" + file, (g) => { cache.set(file, g.scene); put(g.scene); });
+    else loader.load(new URL("models/" + file, import.meta.url).href, (g) => { cache.set(file, g.scene); put(g.scene); });
   }
 
   // follow the cursor with a little lag
@@ -88,7 +88,7 @@ if (fine && work && peek) {
   setTimeout(() => {
     work.querySelectorAll(".row[data-model]").forEach((r) => {
       const f = r.dataset.model;
-      if (!cache.has(f)) loader.load("models/" + f, (g) => cache.set(f, g.scene));
+      if (!cache.has(f)) loader.load(new URL("models/" + f, import.meta.url).href, (g) => cache.set(f, g.scene));
     });
   }, 2500);
 }

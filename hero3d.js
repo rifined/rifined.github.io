@@ -74,7 +74,7 @@ if (gl && back && front) {
 
   const loader = new GLTFLoader();
   OBJECTS.forEach(([file, rot, size, kind], i) => {
-    loader.load("models/" + file, (g) => {
+    loader.load(new URL("models/" + file, import.meta.url).href, (g) => {
       const obj = g.scene;
       obj.traverse((m) => { if (m.isMesh) originals.set(m, m.material); });
       obj.rotation.set(rot[0], rot[1], rot[2]);
@@ -91,7 +91,7 @@ if (gl && back && front) {
     });
   });
 
-  let W = 0, H = 0, dpr = 1, radiusX = 4, radiusZ = 2, unit = 1, tiltBase = 0.42;
+  let W = 0, H = 0, dpr = 1, radiusX = 4, radiusZ = 2, unit = 1, tiltBase = 0.42, liftScale = 1;
   const ctxB = back.getContext("2d");
   const ctxF = front.getContext("2d");
 
@@ -114,8 +114,10 @@ if (gl && back && front) {
     radiusX = portraitScreen() ? halfW * 0.8 : Math.min(halfW * 0.6, halfH * 1.55);
     // portrait screens: tip the ring up so it runs above and below the name
     const portrait = camera.aspect < 1;
-    radiusZ = portrait ? radiusX * 1.5 : radiusX * 0.6;
+    // on a phone the ring is tipped up into a near circle around the name, not a tall oval
     tiltBase = portrait ? 1.0 : 0.42;
+    radiusZ = portrait ? radiusX / Math.sin(tiltBase) : radiusX * 0.6;
+    liftScale = portrait ? 0 : 1;
     unit = Math.max(0.46, Math.min(1.25, radiusX / 3.3));
   }
   resize();
@@ -169,7 +171,7 @@ if (gl && back && front) {
     for (const it of items) {
       const u = it.pivot.userData;
       const a = u.angle + turn;
-      it.pivot.position.set(Math.cos(a) * radiusX, u.lift * unit, Math.sin(a) * radiusZ);
+      it.pivot.position.set(Math.cos(a) * radiusX, u.lift * unit * liftScale, Math.sin(a) * radiusZ);
       it.pivot.quaternion.copy(face); // keep objects facing the viewer, the ring itself stays tilted
       const grow = Math.min(1, (now - u.born) / 900);
       const ease = 1 - Math.pow(1 - grow, 3);

@@ -156,10 +156,9 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 /* Phone */
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .bar nav { grid-column: 1 / 13; justify-content: flex-end; gap: 4px 16px; }
+  .bar nav { grid-column: 1 / 13; justify-content: flex-end; gap: 4px 14px; font-size: 14px; }
   .bar .me { display: none; }
   .corner.tl { top: 64px; }
-  .landing { height: 88svh; }
   .work-head { grid-template-columns: minmax(0, 1fr) auto; }
   .work-head span { display: none; }
   .row summary { grid-template-columns: minmax(0, 1fr) 72px 40px; row-gap: 2px; }
@@ -178,7 +177,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
   .contact .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
 
-/* 404 */
-.notfound { min-height: 100svh; align-content: center; gap: 16px; }
-.notfound h1 { grid-column: 1 / 13; font-size: clamp(48px, 8vw, 140px); font-weight: 500; letter-spacing: -0.05em; line-height: .9; }
-.notfound p, .notfound .btn { grid-column: 1 / 13; justify-self: start; }
+/* 404: the landing ring around the number, nothing below it */
+.lost .landing { height: 100svh; max-height: none; }
+.lost .name { font-size: clamp(120px, 30vw, 460px); line-height: .8; letter-spacing: -0.06em; }
+.lost .corner { margin: 0; }
+.lost .corner.tl:hover, .lost .corner.tl:focus-visible { color: var(--acc); }
