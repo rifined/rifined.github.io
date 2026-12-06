@@ -99,9 +99,10 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .meta { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; font-size: 14px; border-top: 1px solid currentColor; padding-top: 8px; }
 .meta dt { color: var(--mute); }
 .meta dd { margin: 0; }
-.row .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 34%); gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
-.row .strip figure { margin: 0; scroll-snap-align: start; }
-.row .strip img { width: 100%; height: clamp(200px, 22vw, 320px); object-fit: cover; background: var(--rule); }
+/* images in an open case are shown whole: one row at a fixed height, each at its own width */
+.row .strip { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+.row .strip figure { margin: 0; scroll-snap-align: start; width: min-content; }
+.row .strip img { display: block; width: auto; max-width: none; height: clamp(220px, 24vw, 340px); }
 .row .strip figcaption { font-size: 13px; margin-top: 6px; color: var(--mute); }
 
 .row .open.psg { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); align-items: start; }
@@ -151,7 +152,6 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
   .row .plus { grid-column: 3; grid-row: 1; align-self: start; }
   .row .cover { grid-column: 1 / -1; grid-row: 2; margin-left: 40px; }
   .row .open, .row .open.psg { grid-template-columns: minmax(0, 1fr); }
-  .row .strip { grid-auto-columns: minmax(220px, 60%); }
   .statement { grid-column: 1 / 13; margin-bottom: 20px; }
   .focus { grid-column: 1 / 13; }
   .archive h2, .about h2, .about .lab { grid-column: 1 / 13; margin-bottom: 14px; }
@@ -173,8 +173,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
   .row .mark3d { left: -40px; bottom: -24px; width: 110px; height: 90px; }
   .bar { background: #ffffff; border-bottom-color: var(--ink); }
   .bar .me { display: none; }
-  .row .strip { grid-auto-columns: 82%; }
-  .row .strip figure.lead { grid-column: span 1; }
+  .row .strip img { height: 220px; }
   .jobs li { grid-template-columns: minmax(0, 1fr) 5.5em; }
   .jobs li .r { grid-column: 1 / 2; grid-row: 2; color: var(--mute); }
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
