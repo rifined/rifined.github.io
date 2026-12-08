@@ -1,0 +1,6 @@
+# GitHub Pages: publish the site files only
+exclude:
+  - README.md
+  - project-decisions.md
+  - unslop.config.json
+  - tools
