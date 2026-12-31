@@ -10,10 +10,38 @@
 
   const rows = [...document.querySelectorAll(".work .row[id]")];
   const plainUrl = () => location.pathname + location.search;
+  // Closing a long case above the clicked one makes the page shorter, so the clicked title would
+  // fly off the screen. The others close at once, and the page scrolls by the same amount:
+  // the title stays exactly where it was clicked.
+  // Safari on iPhone scrolls in a separate process and can put the old position back a moment
+  // later, so the title is watched for half a second. Any touch, wheel or key ends the watch.
+  let watch = 0;
+  const letGo = () => { watch = 0; };
+  ["pointerdown", "touchstart", "wheel", "keydown", "hashchange"].forEach((e) => addEventListener(e, letGo, { passive: true, capture: true }));
+  const hold = (head, top) => {
+    const me = watch = performance.now();
+    const step = () => {
+      if (watch !== me) return;
+      const off = head.getBoundingClientRect().top - top;
+      if (Math.abs(off) > 1.5) scrollBy({ top: off, behavior: "instant" });
+      if (performance.now() - me < 500) requestAnimationFrame(step); else watch = 0;
+    };
+    step();
+  };
+  const closeOthers = (row, stay = true) => {
+    const others = rows.filter((r) => r !== row && r.open);
+    if (!others.length) return;
+    const head = row.querySelector("summary");
+    const before = head.getBoundingClientRect().top;
+    others.forEach((r) => { r.classList.add("snap"); r.open = false; });
+    if (stay) hold(head, before);
+    requestAnimationFrame(() => requestAnimationFrame(() => others.forEach((r) => r.classList.remove("snap"))));
+  };
   rows.forEach((row) => {
+    row.querySelector("summary").addEventListener("click", () => { if (!row.open) closeOthers(row); });
     row.addEventListener("toggle", () => {
       if (row.open) {
-        rows.forEach((r) => { if (r !== row) r.open = false; });
+        closeOthers(row);
         if (location.hash !== "#" + row.id) history.replaceState(null, "", "#" + row.id);
       } else if (location.hash === "#" + row.id) {
         history.replaceState(null, "", plainUrl());
@@ -24,6 +52,7 @@
   const openFromHash = () => {
     const row = rows.find((r) => "#" + r.id === location.hash);
     if (!row) return;
+    closeOthers(row, false);
     row.open = true;
     row.scrollIntoView({ block: "start" });
   };

@@ -114,6 +114,8 @@ summary, .btn, .bar a, .corner { touch-action: manipulation; }
 /* the open case grows to its height instead of jumping (where the browser supports it) */
 .row::details-content { block-size: 0; overflow: clip; transition: block-size .35s cubic-bezier(.2,.7,.2,1), content-visibility .35s allow-discrete; }
 .row[open]::details-content { block-size: auto; }
+.row.snap::details-content { transition: none; }
+html { overflow-anchor: none; } /* main.js keeps the clicked title in place itself */
 .row .open { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); padding: 4px 0 clamp(20px, 2.4vw, 32px); }
 .row .text { display: flex; flex-direction: column; gap: 12px; max-width: 30em; }
 .row .text p { margin: 0; }
