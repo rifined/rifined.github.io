@@ -13,7 +13,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // file, base rotation [x, y, z], relative size, material ("brand" keeps the file's own colors)
 const UP = [Math.PI / 2, 0, 0];
 const OBJECTS = [
-  ["scala.glb", [0, 0, 0], 1.3, "brand"],
+  ["skarv-console.glb", [0, 0, 0], 1.3, "brand"],
   ["bonch.glb", UP, 1.0, "brand"],
   ["ab.glb", UP, 0.9, "chrome"],
   ["vist.glb", UP, 0.75, "brand"],
