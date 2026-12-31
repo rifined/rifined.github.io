@@ -10,21 +10,21 @@ const back = document.getElementById("ring-back");
 const front = document.getElementById("ring-front");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// file, base rotation [x, y, z], relative size, material ("brand" keeps the file's own colors)
+// file, base rotation [x, y, z], relative size, material ("brand" keeps the file's own colors), width, height and depth of the model
 const UP = [Math.PI / 2, 0, 0];
 const OBJECTS = [
-  ["skarv-console.glb", [0, 0, 0], 1.3, "brand"],
-  ["bonch.glb", UP, 1.0, "brand"],
-  ["ab.glb", UP, 0.9, "chrome"],
-  ["vist.glb", UP, 0.75, "brand"],
-  ["sel.glb", UP, 0.7, "brand"],
-  ["cyberbonch.glb", UP, 0.85, "brand"],
-  ["abdesign.glb", UP, 1.05, "chrome"],
-  ["fortuna.glb", UP, 0.6, "brand"],
-  ["trainx.glb", UP, 1.05, "brand"],
-  ["tdk.glb", UP, 0.65, "brand"],
-  ["dushechkina.glb", UP, 0.7, "brand"],
-  ["enhavor.glb", UP, 0.7, "brand"],
+  ["skarv-console.glb", [0, 0, 0], 1.3, "brand", [1, 0.386, 0.099]],
+  ["bonch.glb", UP, 1.0, "brand", [1, 0.362, 0.072]],
+  ["ab.glb", UP, 0.9, "chrome", [1, 0.472, 0.09]],
+  ["vist.glb", UP, 0.75, "brand", [1, 0.846, 0.104]],
+  ["sel.glb", UP, 0.7, "brand", [0.96, 1, 0.1]],
+  ["cyberbonch.glb", UP, 0.85, "brand", [1, 0.523, 0.104]],
+  ["abdesign.glb", UP, 1.05, "chrome", [1, 0.554, 0.056]],
+  ["fortuna.glb", UP, 0.6, "brand", [0.943, 1, 0.068]],
+  ["trainx.glb", UP, 1.05, "brand", [1, 0.268, 0.108]],
+  ["tdk.glb", UP, 0.65, "brand", [0.894, 1, 0.09]],
+  ["dushechkina.glb", UP, 0.7, "brand", [0.5, 1, 0.104]],
+  ["enhavor.glb", UP, 0.7, "brand", [1, 1, 0.09]],
 ];
 
 let glBack, glFront;
@@ -128,8 +128,8 @@ if (glBack && glFront) {
       spin.add(obj);
       const pivot = new THREE.Group();
       pivot.add(spin);
-      pivot.userData = { angle: (i / OBJECTS.length) * Math.PI * 2, lift: (i % 2 ? 1 : -1) * (0.25 + (i % 3) * 0.12), size, spinSpeed: 0.12 + (i % 3) * 0.06, born: performance.now(),
-        phase: (i / OBJECTS.length) * Math.PI * 6, lean: 0.25 * Math.sin(i * 1.7) };
+      pivot.userData = { spinSpeed: 0.12 + (i % 3) * 0.06, born: performance.now(),
+        phase: (i / OBJECTS.length) * Math.PI * 6, lean: 0.2 * Math.sin(i * 1.7) };
       pivot.scale.setScalar(0.0001);
       ring.add(pivot);
       applyMaterial(obj, kind, file !== "skarv-console.glb");
@@ -138,10 +138,7 @@ if (glBack && glFront) {
         r.compile(obj, camera, scene);
         obj.traverse((m) => { if (m.isMesh && m.material.map) r.initTexture(m.material.map); });
       }
-      const meshes = [];
-      obj.traverse((m) => { if (m.isMesh) meshes.push(m); });
-      meshes[0].onBeforeRender = (r) => r.clearDepth();
-      items.push({ pivot, spin, half, meshes, yaw: 0, pitch: 0, flip: 0, screen: null });
+      items.push({ pivot, spin, half, index: i, yaw: 0, pitch: 0, flip: 0, screen: null });
     });
   });
 
@@ -169,14 +166,56 @@ if (glBack && glFront) {
     liftScale = portrait ? 0 : 0.5;
     unit = portrait ? Math.max(0.74, Math.min(1, halfW * 0.52)) : Math.max(0.7, Math.min(1.1, radiusX / 4.4));
     boost = portrait ? 0.4 : 0.3; // extra growth of the nearest objects
+    place(portrait);
   }
+
+  // The logos are solid: each one gets a piece of the ring as wide as it really is, so two neighbours
+  // never touch, whichever way they are turned. If they do not fit, the ring gets wider, then they get smaller.
+  const TAU = Math.PI * 2, LEAN = 0.2, ROLL = -0.16, AIR = 0.07;
+  const angles = OBJECTS.map((_, i) => (i / OBJECTS.length) * TAU);
+  let drift = 0.1;
+  const scaleAt = (i, close) => OBJECTS[i][2] * unit * 1.4 * (1 + boost * close);
+  function spot(i, a) { // the round piece of floor a logo needs, seen from above: x, z, radius
+    const close = Math.max(0, Math.sin(a)), [w, h, d] = OBJECTS[i][4];
+    const x = Math.cos(a) * radiusX, y = LIFT[i] * unit * liftScale * (1 - 0.85 * close), z = Math.sin(a) * radiusZ;
+    const up = x * Math.sin(ROLL) + y * Math.cos(ROLL);
+    return [x * Math.cos(ROLL) - y * Math.sin(ROLL), up * Math.sin(tiltBase) + z * Math.cos(tiltBase),
+            scaleAt(i, close) * (w / 2 + d / 2 + (h / 2) * Math.sin(LEAN))];
+  }
+  function stepBetween(i, j) { // the smallest angle at which two neighbours stay apart all the way round
+    const free = (step) => {
+      for (let a = 0; a < TAU; a += TAU / 90) {
+        const p = spot(i, a), q = spot(j, a + step);
+        if (Math.hypot(p[0] - q[0], p[1] - q[1]) < p[2] + q[2] + AIR) return false;
+      }
+      return true;
+    };
+    let lo = 0, hi = Math.PI * 0.6;
+    for (let k = 0; k < 9; k++) { const mid = (lo + hi) / 2; if (free(mid)) hi = mid; else lo = mid; }
+    return hi;
+  }
+  function place(portrait) {
+    const widest = radiusX * (portrait ? 2.1 : 1.12);
+    for (let k = 0; k < 40; k++) {
+      const steps = OBJECTS.map((_, i) => stepBetween(i, (i + 1) % OBJECTS.length));
+      const spare = TAU - steps.reduce((s, x) => s + x, 0);
+      if (spare >= 0) {
+        for (let i = 1; i < OBJECTS.length; i++) angles[i] = angles[i - 1] + steps[i - 1] + spare / OBJECTS.length;
+        break;
+      }
+      if (radiusX < widest) radiusX = Math.min(widest, radiusX * 1.06);
+      else unit *= 0.97;
+    }
+    drift = portrait ? 0.075 : 0.1;
+  }
+  const LIFT = OBJECTS.map((_, i) => (i % 2 ? 1 : -1) * (0.25 + (i % 3) * 0.12));
   resize();
   new ResizeObserver(() => { resize(); wake(); }).observe(landing);
 
-  const TAU = Math.PI * 2, DRIFT = reduce ? 0 : 0.1; // radians a second
+  const DRIFT = reduce ? 0 : 1; // the calm turning, 0 when the visitor asked for less motion
   const ease = (rate, dt) => 1 - Math.exp(-rate * dt); // the same speed at 30, 60 and 120 frames a second
 
-  let turn = 1.35, vel = DRIFT, way = 1; // the ring starts with the Skarv console coming to the front
+  let turn = 1.35, vel = DRIFT * drift, way = 1; // the ring starts with the Skarv console coming to the front
   let mouse = null, over = null; // the cursor and the logo under it
   let drag = null; // the finger or the mouse button that turns the ring
 
@@ -242,7 +281,7 @@ if (glBack && glFront) {
   function frame(now, dt) {
     over = mouse && !drag ? hit(mouse.x, mouse.y) : null;
     // held: still under the finger; under the cursor: slower; after a throw: back to the calm drift
-    vel += ((drag ? 0 : DRIFT * way * (over ? 0.3 : 1)) - vel) * ease(drag ? 9 : 1.15, dt);
+    vel += ((drag ? 0 : DRIFT * drift * way * (over ? 0.3 : 1)) - vel) * ease(drag ? 9 : 1.15, dt);
     if (!drag) turn += vel * dt;
 
     ring.rotation.set(tiltBase, 0, -0.16);
@@ -250,13 +289,13 @@ if (glBack && glFront) {
 
     for (const it of items) {
       const u = it.pivot.userData;
-      const a = u.angle + turn;
+      const a = angles[it.index] + turn;
       const close = Math.max(0, Math.sin(a)); // 1 right in front of the viewer, 0 at the sides and behind
-      it.pivot.position.set(Math.cos(a) * radiusX, u.lift * unit * liftScale * (1 - 0.85 * close), Math.sin(a) * radiusZ);
+      it.pivot.position.set(Math.cos(a) * radiusX, LIFT[it.index] * unit * liftScale * (1 - 0.85 * close), Math.sin(a) * radiusZ);
       it.pivot.quaternion.copy(face); // keep objects facing the viewer, the ring itself stays tilted
       const grow = Math.min(1, Math.max(0, now - u.born) / 900);
       u.hand = (u.hand || 0) + ((it === over ? 1 : 0) - (u.hand || 0)) * ease(7, dt);
-      const s = u.size * unit * 1.4 * (1 + boost * close) * (1 - Math.pow(1 - grow, 3)) * (1 + 0.08 * u.hand);
+      const s = scaleAt(it.index, close) * (1 - Math.pow(1 - grow, 3));
       it.pivot.scale.setScalar(Math.max(0.0001, s));
 
       // sway instead of a full turn, so lettering is never seen mirrored from the back
@@ -265,10 +304,10 @@ if (glBack && glFront) {
       // under the cursor it looks at the cursor
       const look = (d) => Math.max(-0.9, Math.min(0.9, d));
       it.yaw += ((it === over ? look((mouse.x - it.screen.x) / it.screen.r * 0.9) : 0) - it.yaw) * ease(6, dt);
-      it.pitch += ((it === over ? look((mouse.y - it.screen.y) / it.screen.r * 0.7) : 0) - it.pitch) * ease(6, dt);
+      it.pitch += ((it === over ? look((mouse.y - it.screen.y) / it.screen.r * 0.2) * 0.25 : 0) - it.pitch) * ease(6, dt);
       if (it.flip) it.flip = it.flip + dt / 1.3 < 1 ? it.flip + dt / 1.3 : 0;
       const f = it.flip, whole = f ? TAU * f * f * (3 - 2 * f) : 0;
-      it.spin.rotation.set(u.lean + it.pitch, sway + it.yaw + whole, 0);
+      it.spin.rotation.set(Math.max(-LEAN, Math.min(LEAN, u.lean + it.pitch)), sway + it.yaw + whole, 0);
     }
     ring.updateMatrixWorld(true);
     camera.updateMatrixWorld();
@@ -278,9 +317,6 @@ if (glBack && glFront) {
       v.project(camera);
       it.screen = { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H, z, r: (it.pivot.scale.x * H) / 2 / Math.tan((camera.fov * Math.PI) / 360) / depth };
     }
-    // neighbours can cross in space: a nearer logo lies whole on top of the farther one and never cuts through it
-    [...items].sort((p, q) => p.screen.z - q.screen.z).forEach((it, k) => it.meshes.forEach((m, n) => { m.renderOrder = k * 2 + (n ? 1 : 0); }));
-
     // far half behind the name, near half in front of it: each half has its own canvas, nothing is copied
     for (const r of [glBack, glFront]) {
       for (const it of items) it.pivot.visible = r === glBack ? it.screen.z < 0 : it.screen.z >= 0;
