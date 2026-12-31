@@ -216,6 +216,13 @@ def sel():
                   ([[d] for d in by("sel_red")], 0.03, 0.05, red)], 0.003)
 
 
-for f in (bonch, bonch_black, cyberbonch_black, ab, abdesign, vist, fortuna, enhavor, tdk, tdk_violet, trainx, cyberbonch, dushechkina, sel):
+def transit():
+    # a subway sign: the discs stand on the plate, the letters stand on the discs
+    build("transit", [(one(by("transit", "#000000")), None, 0.036, (0.008, 0.008, 0.008)), (one(by("transit", "#ee372e")), 0.03, 0.05, (0.855, 0.038, 0.027)),
+                      (one(by("transit", "#01933b")), 0.03, 0.05, (0.0, 0.292, 0.044)), (one(by("transit", "#ffffff")[:1]), 0.03, 0.05, (0.88, 0.88, 0.88)),
+                      (one(by("transit", "#ffffff")[1:]), 0.044, 0.061, (0.88, 0.88, 0.88))], 0.004)
+
+
+for f in (bonch, bonch_black, cyberbonch_black, ab, abdesign, vist, fortuna, enhavor, tdk, tdk_violet, trainx, cyberbonch, dushechkina, sel, transit):
     if not ONLY or f.__name__ in ONLY:
         f()

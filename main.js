@@ -9,6 +9,7 @@
   }
 
   const rows = [...document.querySelectorAll(".work .row[id]")];
+  const home = document.title; // an open case shows its own name in the tab
   const plainUrl = () => location.pathname + location.search;
   // Closing a long case above the clicked one makes the page shorter, so the clicked title would
   // fly off the screen. The others close at once, and the page scrolls by the same amount:
@@ -43,8 +44,10 @@
       if (row.open) {
         closeOthers(row);
         if (location.hash !== "#" + row.id) history.replaceState(null, "", "#" + row.id);
+        document.title = "AB | " + row.querySelector(".t").textContent;
       } else if (location.hash === "#" + row.id) {
         history.replaceState(null, "", plainUrl());
+        document.title = home;
       }
     });
   });
