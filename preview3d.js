@@ -40,26 +40,35 @@ if (gl) {
     const canvas = row.querySelector(".mark3d");
     canvas.width = Math.round(CW * PX);
     canvas.height = Math.round(CH * PX);
-    const it = { ctx: canvas.getContext("2d"), obj: null, phase: i * 1.3, hover: 0, target: 0 };
+    const it = { ctx: canvas.getContext("2d"), obj: null, phase: i * 1.3, hover: 0, target: 0, seen: false };
     const file = row.dataset.model;
-    loader.load(new URL("models/" + file, import.meta.url).href, (g) => {
+    loader.load(new URL("models/" + file + new URL(import.meta.url).search, import.meta.url).href, (g) => {
       const o = g.scene;
       if (file !== "scala.glb") o.rotation.x = Math.PI / 2; // flat logos face the viewer
       o.scale.setScalar(file === "scala.glb" ? 1.7 : 1.5);
+      if (!file.startsWith("skarv")) {
+        o.traverse((m) => { // flat logos keep the exact brand color, as on the first screen
+          if (m.isMesh) Object.assign(m.material, { toneMapped: false, envMapIntensity: 0.72, roughness: 0.6 });
+        });
+      }
       it.obj = o;
       go();
     });
+    new IntersectionObserver(([e]) => { it.seen = e.isIntersecting; }, { rootMargin: "80px" }).observe(canvas);
     const summary = row.querySelector("summary");
     summary.addEventListener("pointerenter", () => { it.target = 1; go(); });
     summary.addEventListener("pointerleave", () => { it.target = 0; });
     return it;
   });
 
-  function tick() {
+  let last = 0;
+  function tick(now) {
+    const k = last ? Math.min(3, (now - last) / 16.7) : 1;
+    last = now;
     for (const it of items) {
-      if (!it.obj) continue;
-      it.hover += (it.target - it.hover) * 0.12;
-      it.phase += 0.012 * (1 + 2.5 * it.hover);
+      if (!it.obj || (!it.seen && !reduce)) continue;
+      it.hover += (it.target - it.hover) * (1 - Math.pow(0.88, k));
+      it.phase += 0.012 * k * (1 + 2.5 * it.hover);
       holder.clear();
       holder.add(it.obj);
       holder.rotation.set(0, reduce ? 0 : Math.sin(it.phase) * 0.6, 0);
@@ -71,7 +80,7 @@ if (gl) {
     if (onScreen && !document.hidden && !reduce) requestAnimationFrame(tick);
     else running = false;
   }
-  function go() { if (!running && (onScreen || reduce)) { running = true; requestAnimationFrame(tick); } }
+  function go() { if (!running && (onScreen || reduce)) { running = true; last = 0; requestAnimationFrame(tick); } }
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; go(); }).observe(work);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) go(); });
 }
