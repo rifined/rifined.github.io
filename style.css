@@ -350,3 +350,13 @@ html { overflow-anchor: none; } /* main.js keeps the clicked title in place itse
 #lost-3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
 .lost .corner { margin: 0; }
 .lost .corner.tl:hover, .lost .corner.tl:focus-visible { color: var(--acc); }
+
+/* the dev2.cloud page: on a phone the first poster is large, the other two stand under it */
+.dev2 h1 { font-size: clamp(56px, 11.4vw, 220px); }
+@media (max-width: 600px) {
+  .dev2 h1 { font-size: 17.5vw; }
+  .dev2 .r > .p { flex: 0 0 calc(50% - var(--g) / 2); }
+  .dev2 .r > .p:first-child { flex: 0 0 100%; }
+  .dev2 #lo + .r > .o:first-child { flex: 0 0 calc(50% - var(--g) / 2); }
+  .dev2 .r > .o.film { flex: 0 0 100%; }
+}
