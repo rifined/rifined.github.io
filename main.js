@@ -80,9 +80,18 @@
     sync();
   });
 
+  // The square clips of the side projects sit inside a link, so they have no button:
+  // they play on screen, and with "reduce motion" on they stay pictures.
+  if (!still) {
+    const tiles = new IntersectionObserver((list) => list.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {}); else target.pause();
+    }), { threshold: 0.25 });
+    document.querySelectorAll(".tile video").forEach((v) => tiles.observe(v));
+  }
+
   // A click on any image in an open case shows it full screen. Arrows, arrow keys and a swipe
   // walk through the images of the same case, Escape or a click beside the image closes it.
-  const zooms = [...document.querySelectorAll(".row .zoom")];
+  const zooms = [...document.querySelectorAll(".row .zoom, .case .zoom")];
   if (zooms.length && window.HTMLDialogElement) {
     const view = document.createElement("dialog");
     view.className = "view";
@@ -103,7 +112,7 @@
       note.textContent = from.alt || from.getAttribute("aria-label") || "";
     };
     zooms.forEach((z) => z.addEventListener("click", () => {
-      set = [...z.closest(".row").querySelectorAll(".zoom")];
+      set = [...z.closest(".row, .case").querySelectorAll(".zoom")];
       show(set.indexOf(z));
       view.showModal();
       view.focus();
