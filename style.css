@@ -336,6 +336,13 @@ html { overflow-anchor: none; } /* main.js keeps the clicked title in place itse
 .shots .d { flex: 2 1 0; }        /* 2:1 */
 @media (max-width: 600px) { .case .r > .i { flex: 0 0 calc(50% - var(--g) / 2); } .case .r > .d, .case .r > .d + .o { flex: 0 0 100%; } }
 
+/* the Formark page: no lonely last picture on a phone */
+@media (max-width: 600px) {
+  .formark .cov .pp { top: 8px; bottom: auto; }
+  .formark .r > .i:last-child:nth-child(odd) { flex: 0 0 100%; }
+  .formark .r > .o:first-child:nth-last-child(2) { flex: 0 0 calc(50% - var(--g) / 2); }
+}
+
 /* 404: the landing ring around the number, nothing below it */
 .lost .landing { height: 100svh; max-height: none; }
 .lost .name { font-size: clamp(120px, 30vw, 460px); line-height: .8; letter-spacing: -0.06em; }
