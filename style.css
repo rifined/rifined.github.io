@@ -301,7 +301,7 @@ html { overflow-anchor: none; } /* main.js keeps the clicked title in place itse
   .case .loops .r > .o { flex-basis: 100%; }
   /* the pause button stands in the empty foot of a story and under a square clip, so it never covers the text */
   .case .film .pp { right: 4px; bottom: 3px; }
-  .case .loops .film { padding-bottom: 50px; }
+  .case .loops .film, .dev2 .s.film, .dev2 #lo ~ .r > .film { padding-bottom: 50px; }
   .case .loops .pp { border: 1.5px solid var(--ink); }
   .case .sizes .r { flex-wrap: nowrap; }
   .case .sizes .r > .v { flex: 0.5625 1 0; }
